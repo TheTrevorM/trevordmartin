@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/*
+  DESIGN TOKENS
+  ─────────────
+  Everything visual traces back to these variables. To re-theme the whole
+  site, change the values here — nothing else needs to change.
+*/
+:root {
+  /* Surfaces — a cool ink-navy console, not pure black */
+  --bg: #0d1219;
+  --bg-panel: #141b26;
+  --bg-panel-raised: #1a2330;
+  --border: #263140;
+  --border-strong: #37475a;
+
+  /* Text */
+  --text: #edf1f5;
+  --text-muted: #97a3b5;
+  --text-faint: #5b6779;
+
+  /* Accents — two restrained signal colors, each with one job */
+  --accent: #e3a542; /* amber: status, emphasis, primary actions */
+  --accent-soft: #e3a54222;
+  --accent-2: #6f9fd8; /* steel-blue: links, data, secondary actions */
+  --accent-2-soft: #6f9fd822;
+  --ok: #52b788; /* reserved for the single "active" status dot */
+
+  --radius: 10px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-panel: var(--bg-panel);
+  --color-bg-panel-raised: var(--bg-panel-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-ok: var(--ok);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Subtle static "console" texture — a faint grid, fixed to the viewport */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, #ffffff08 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Status dot with a gentle pulse, disabled for reduced-motion users */
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ok);
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1px solid var(--ok);
+  opacity: 0.6;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/*
+  Scroll-reveal utility.
+
+  IMPORTANT: content is visible by default. The Reveal component only ever
+  ADDS the .reveal-pending class client-side (via useLayoutEffect, before
+  paint), then removes it once the element is on screen. That way, if JS
+  fails to load, hydration has an issue, or IntersectionObserver isn't
+  supported, every section still renders normally instead of staying stuck
+  at opacity: 0 — this matters a lot on a résumé site where the content
+  has to reach the reader no matter what.
+*/
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.reveal {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .status-dot::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal {
+    transition: none;
+  }
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* Visible keyboard focus everywhere, styled to match the theme */
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
