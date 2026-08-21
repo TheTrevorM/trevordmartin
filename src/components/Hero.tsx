@@ -100,7 +100,7 @@ export default function Hero() {
               <Row label="Identity" value={siteConfig.name} />
               <Row label="Role" value={siteConfig.role} />
               <Row label="Location" value={siteConfig.location} />
-              <Row label="Certifications" value={certLine} wrap />
+              <Row label="Certs" value={certLine} wrap />
               {inItSince ? <Row label="In IT since" value={String(inItSince)} /> : null}
               <Row
                 label="Contact"
