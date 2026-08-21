@@ -15,11 +15,11 @@ export const siteConfig = {
 
   // Short pitch used in the hero section. Plain text, a couple of sentences.
   summary:
-    "I run the IT and security backbone for a 100-user organization — identity, endpoints, network perimeter, and compliance. Always learning, always improving, and always looking for the next challenge.",
+    "I run the IT and security backbone for a medium-sized organization — identity, endpoints, network infrastructure, compliance, and security. Always learning, always improving, and always looking for the next challenge.",
 
   location: "Anderson, IN",
   email: "tdm91302@gmail.com",
-  phone: "(765) 639-5707",
+  phone: "+1 (765) 639-5707",
 
   social: {
     linkedin: "https://linkedin.com/in/trevor-d-martin13",

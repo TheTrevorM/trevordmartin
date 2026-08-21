@@ -28,7 +28,7 @@ export const experience: ExperienceEntry[] = [
     start: "Jun 2026",
     end: "Current",
     bullets: [
-      "Sole systems administrator supporting a 100-user organization, owning Microsoft 365, Azure/Entra ID, Intune, networking, endpoint security, and enterprise IT infrastructure.",
+      "Sole systems administrator supporting a medium-sized organization, owning Microsoft 365, Azure/Entra ID, Intune, networking, endpoint security, and enterprise IT infrastructure.",
       "Manage the full user account lifecycle and Group Policy Objects, and administer Azure, Entra ID, and Intune for identity management, device compliance, and endpoint policy deployment.",
       "Monitor Entra sign-in logs and audit IAM permission structures, developing least-privilege elevated-access roles to reduce unauthorized access risk and attack surface.",
       "Configure Microsoft Defender for Office 365 mail-filtering rules and Ubiquiti firewall policies to block malicious traffic and strengthen network perimeter security.",
